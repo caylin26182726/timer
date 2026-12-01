@@ -1,0 +1,61 @@
+curl -L \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer <YOUR-TOKEN>" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/pages
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown Timer</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #111;
+      color: #fff;
+    }
+    #timer {
+      font-size: 4rem;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div id="timer">00:00</div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const secondsParam = Number(params.get("seconds"));
+    const minutesParam = Number(params.get("minutes"));
+
+    let remaining = !Number.isNaN(secondsParam) && secondsParam > 0
+      ? Math.floor(secondsParam)
+      : (!Number.isNaN(minutesParam) && minutesParam > 0 ? Math.floor(minutesParam * 60) : 300);
+
+    const display = document.getElementById("timer");
+
+    function render() {
+      const mins = Math.floor(remaining / 60);
+      const secs = remaining % 60;
+      display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    render();
+    const interval = setInterval(() => {
+      if (remaining > 0) {
+        remaining -= 1;
+        render();
+      } else {
+        clearInterval(interval);
+        display.textContent = "Time's up!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
